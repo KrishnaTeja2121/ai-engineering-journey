@@ -1,14 +1,6 @@
 ---
-
 # What Happens When You Open Google.com
-
 ---
-
-slug: what-happens-when-you-open-google
-title: What Happens When You Open Google.com
-authors: [teja]
-tags: [internet, browser, dns, http]
-------------------------------------
 
 # What Happens When You Open Google.com
 

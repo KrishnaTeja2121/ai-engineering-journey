@@ -2,15 +2,6 @@ Internet Foundations for AI Engineers
 
 ## Blog 1 — How the Internet Works
 
----
-
-slug: how-the-internet-works
-title: How the Internet Works
-authors: [teja]
-tags: [internet, networking, web, backend]
-------------------------------------------
-
-# How the Internet Works
 
 The internet is one of the most important inventions in human history.
 
