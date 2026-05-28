@@ -1,146 +1,400 @@
+Internet Foundations for AI Engineers
+
+## Blog 1 — How the Internet Works
+
 ---
+
 slug: how-the-internet-works
 title: How the Internet Works
 authors: [teja]
-tags: [internet, networking, web]
----
+tags: [internet, networking, web, backend]
+------------------------------------------
 
 # How the Internet Works
 
-The internet is a global network of interconnected computers that communicate using standardized protocols.
+The internet is one of the most important inventions in human history.
 
-When we open a website in a browser, many systems work together behind the scenes to deliver the webpage to us within milliseconds.
+Every modern software system — including AI systems — depends on the internet.
+
+When you open a website, send a message, call an API, or use an AI application like ChatGPT, many systems work together behind the scenes within milliseconds.
+
+Understanding how the internet works is one of the foundational skills of every engineer.
 
 ---
 
-# Step 1 — Entering a URL
+# The Big Picture
 
-When a user enters a URL like:
+The internet is a global network of computers connected together.
 
+These computers communicate using standardized rules called:
+
+* protocols
+* networking standards
+* communication layers
+
+Some computers act as:
+
+* clients
+* servers
+* routers
+* DNS providers
+* CDNs
+* gateways
+
+Every request on the internet follows a journey.
+
+---
+
+# What Happens When You Open a Website?
+
+Let's say you type:
+
+```txt
 https://google.com
+```
 
-the browser first needs to determine where the website is hosted.
+into your browser.
+
+A lot happens behind the scenes.
 
 ---
 
-# Step 2 — DNS Resolution
+# Step 1 — Browser Receives the URL
 
-The browser contacts a DNS (Domain Name System) server.
+The browser first understands:
+
+* protocol → HTTPS
+* domain → google.com
+* resource path → /
+
+Example:
+
+```txt
+https://google.com/search?q=ai
+```
+
+Breakdown:
+
+| Part       | Meaning         |
+| ---------- | --------------- |
+| https      | protocol        |
+| google.com | domain          |
+| /search    | path            |
+| q=ai       | query parameter |
+
+---
+
+# Step 2 — DNS Lookup
+
+Computers do not understand domain names.
+
+They communicate using IP addresses.
+
+Example:
+
+```txt
+142.250.183.14
+```
+
+The browser asks a DNS server:
+
+> "What is the IP address of google.com?"
 
 DNS acts like the phonebook of the internet.
 
-It converts domain names such as:
+---
 
-google.com
+# DNS Resolution Flow
 
-into IP addresses like:
-
-142.250.183.14
-
-This allows computers to locate each other on the network.
+```txt
+Browser
+   ↓
+DNS Resolver
+   ↓
+Root DNS
+   ↓
+TLD Server (.com)
+   ↓
+Authoritative DNS
+   ↓
+IP Address Returned
+```
 
 ---
 
 # Step 3 — Establishing Connection
 
-Once the IP address is found, the browser establishes a connection with the server using TCP/IP protocols.
+Once the IP address is found, the browser connects to the server.
 
-If HTTPS is used, a TLS handshake also occurs to create a secure encrypted connection.
+This uses:
+
+* TCP/IP
+* network routing
+* internet gateways
+
+If HTTPS is used, an additional security process happens.
 
 ---
 
-# Step 4 — Sending HTTP Request
+# Step 4 — TLS Handshake (HTTPS)
 
-The browser sends an HTTP request to the server.
+HTTPS is the secure version of HTTP.
+
+Before sending data:
+
+* encryption keys are exchanged
+* certificates are validated
+* secure communication is established
+
+This protects:
+
+* passwords
+* payment information
+* authentication tokens
+* private data
+
+Without HTTPS:
+
+anyone on the network could potentially read the traffic.
+
+---
+
+# Step 5 — Browser Sends HTTP Request
+
+The browser now sends an HTTP request.
 
 Example:
 
+```http
 GET / HTTP/1.1
+Host: google.com
+User-Agent: Chrome
+```
 
 The request contains:
-- headers
-- cookies
-- metadata
-- authentication information
+
+* method
+* headers
+* cookies
+* metadata
+* authentication
 
 ---
 
-# Step 5 — Server Processing
+# Common HTTP Methods
 
-The server:
-- receives the request
-- processes business logic
-- queries databases
-- generates a response
-
-Modern applications may involve:
-- APIs
-- microservices
-- caches
-- CDNs
-- authentication systems
+| Method | Purpose        |
+| ------ | -------------- |
+| GET    | Fetch data     |
+| POST   | Create data    |
+| PUT    | Update data    |
+| PATCH  | Partial update |
+| DELETE | Remove data    |
 
 ---
 
-# Step 6 — HTTP Response
+# Step 6 — Server Processing
 
-The server returns an HTTP response.
+The server receives the request.
+
+Modern backend systems may:
+
+* authenticate users
+* query databases
+* call APIs
+* access caches
+* execute business logic
+* invoke AI models
+* communicate with microservices
+
+Large systems may involve:
+
+* load balancers
+* distributed systems
+* cloud infrastructure
+* container orchestration
+
+---
+
+# Step 7 — HTTP Response
+
+The server sends back an HTTP response.
 
 Example:
 
+```http
 HTTP/1.1 200 OK
+Content-Type: text/html
+```
 
-The response may include:
-- HTML
-- CSS
-- JavaScript
-- JSON
-- images
-- videos
+Responses may contain:
+
+* HTML
+* CSS
+* JavaScript
+* JSON
+* images
+* videos
+* API data
 
 ---
 
-# Step 7 — Browser Rendering
+# Step 8 — Browser Rendering
 
 The browser:
-- parses HTML
-- downloads assets
-- executes JavaScript
-- renders the UI
 
-Finally, the webpage becomes visible to the user.
+* parses HTML
+* downloads assets
+* executes JavaScript
+* builds the DOM
+* renders the UI
+
+Finally, the webpage becomes visible.
 
 ---
 
-# Key Concepts
+# Understanding Client and Server
 
-## DNS
-Converts domain names into IP addresses.
+## Client
 
-## IP Address
-Unique address used to identify devices on the internet.
+The client is the application requesting data.
 
-## HTTP
-Protocol used for communication between clients and servers.
+Examples:
 
-## HTTPS
-Secure encrypted version of HTTP.
+* browser
+* mobile app
+* frontend app
+* AI chatbot UI
 
-## Browser
-Client application used to access websites.
+---
 
 ## Server
-Computer that hosts applications and data.
+
+The server provides resources or services.
+
+Examples:
+
+* backend APIs
+* databases
+* AI inference systems
+* authentication services
+
+---
+
+# Modern AI Systems and the Internet
+
+Modern AI applications heavily depend on internet infrastructure.
+
+When using an AI application:
+
+* frontend sends prompts
+* APIs communicate with AI models
+* vector databases perform searches
+* cloud GPUs process inference
+* responses stream back in real time
+
+AI engineering is deeply connected to:
+
+* networking
+* APIs
+* cloud systems
+* distributed computing
+
+---
+
+# Key Concepts Summary
+
+| Concept    | Meaning                           |
+| ---------- | --------------------------------- |
+| DNS        | Converts domains into IPs         |
+| IP Address | Device identifier                 |
+| HTTP       | Communication protocol            |
+| HTTPS      | Secure encrypted HTTP             |
+| Browser    | Client application                |
+| Server     | Provides resources                |
+| API        | Communication interface           |
+| TCP/IP     | Internet communication foundation |
 
 ---
 
 # Final Thoughts
 
-Understanding how the internet works is foundational for backend engineering, cloud systems, APIs, and AI platforms.
+Understanding how the internet works is foundational for:
 
-Modern AI systems heavily rely on:
-- APIs
-- distributed systems
-- networking
-- cloud infrastructure
-- real-time communication
+* backend engineering
+* cloud computing
+* AI systems
+* APIs
+* distributed systems
+* DevOps
+* cybersecurity
+
+Every advanced AI platform still depends on these core networking principles.
+
+Strong engineering foundations create strong AI engineers.
+
+---
+
+# Suggested Images
+
+## Image 1
+
+Title:
+"How the Internet Works Overview"
+
+Diagram idea:
+
+```txt
+Browser → DNS → Internet → Server → Database → Response → Browser
+```
+
+---
+
+## Image 2
+
+Title:
+"DNS Resolution Flow"
+
+Diagram:
+
+```txt
+Browser
+ ↓
+DNS Resolver
+ ↓
+Root Server
+ ↓
+TLD Server
+ ↓
+Authoritative DNS
+ ↓
+IP Address
+```
+
+---
+
+## Image 3
+
+Title:
+"HTTP Request Lifecycle"
+
+Diagram:
+
+```txt
+Client → HTTP Request → Server
+Client ← HTTP Response ← Server
+```
+
+---
+
+## Image 4
+
+Title:
+"HTTPS TLS Handshake"
+
+Show:
+
+* certificate validation
+* encryption
+* secure communication
+
